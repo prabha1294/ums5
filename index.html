@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMS Global Consulting – Your Technology & Business Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9963A;
+    --gold-light: #E8B96A;
+    --gold-pale: #F5E6C8;
+    --dark: #0D0D0D;
+    --dark-2: #141414;
+    --dark-3: #1C1C1C;
+    --dark-4: #242424;
+    --white: #F8F5F0;
+    --white-dim: rgba(248,245,240,0.7);
+    --white-faint: rgba(248,245,240,0.15);
+    --orange: #E05C1A;
+    --orange-soft: #F07840;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    font-style: italic;
+    font-size: 20px;
+}
+    
+
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  .cursor.hovered { width: 16px; height: 16px; background: var(--orange); }
+  .cursor-ring.hovered { width: 56px; height: 56px; opacity: 0.25; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(13,13,13,0.98) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,150,58,0.12);
+    transition: background 0.4s;
+    font-size: 50px;
+    box-shadow: horizontal vertical blur color;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px; font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--orange-soft);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 30px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white-dim); text-decoration: none;
+    transition: color 0.25s;
+    cursor: none;color: turquoise;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.55rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: all 0.25s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 60% 40%, rgba(201,150,58,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(224,92,26,0.06) 0%, transparent 60%),
+      var(--dark);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(201,150,58,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,150,58,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  h1 strong { font-weight: 700; }
+  .hero-sub {
+    font-size: 20px; font-weight: 300;
+    color: var(--white-dim); max-width: 540px;
+    line-height: 1.75; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--white);
+    color: var(--dark);
+    padding: 25px 2.5rem;
+    margin: 10px 20px 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15pxpx; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; cursor: none;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(1px); }
+  .btn-ghost {
+    color: var(--white-dim);
+    font-size: 20px; font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none; cursor: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.25s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost::after { content: '→'; transition: transform 0.25s; }
+  .btn-ghost:hover::after { transform: translateX(5px); }
+
+  /* Stats bar */
+  .stats-bar {
+    position: absolute; bottom: 3rem; left: 4rem; right: 4rem; z-index: 2;
+    display: flex; gap: 3rem; align-items: flex-end;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);font-size: 100px;
+  }
+  .stat-label {
+    font-size: 30px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--white-dim);
+    font-weight: 500;
+  }
+  .stat-divider { width: 1px; height: 60px; background: rgba(201,150,58,0.25); }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute; right: 4rem; bottom: 3rem; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); transform-origin: top; }
+  }
+  .scroll-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--white-dim);
+    writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 7rem 4rem; }
+  .section-tag {
+    font-family;'Space Mono', monospace;
+    font-size: 20px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 20px; color: var(--white-dim); line-height: 1.8;
+    max-width: 620px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--dark-2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative; height: 480px;
+  }
+  .about-box {
+    position: absolute; border: 1px solid rgba(201,150,58,0.2);
+    background: var(--dark-3);
+  }
+  .about-box.main { inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+  .about-box.accent { width: 120px; height: 120px; bottom: -20px; right: -20px; background: var(--gold); }
+  .about-box.accent2 { width: 60px; height: 60px; top: -15px; left: -15px; border-color: var(--orange); background: transparent; }
+  .about-icon-ring {
+    width: 100px; height: 100px;
+    border: 1px solid rgba(201,150,58,0.4);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .about-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; text-align: center; padding: 0 2rem;
+    color: var(--white-dim); font-style: italic;
+  }
+  .core-values { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .value-tag {
+    padding: ;
+    border: 1px solid rgba(201,150,58,0.3);
+    font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--orange); font-weight: 500;
+  }
+
+  ES ===== */
+  #services { background: var(--dark); }
+  .services-intro { max-width: 1200px; margin: 0 auto 4rem; }
+  .services-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(201,150,58,0.1);
+  }
+  .service-card {
+    background: var(--dark);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--dark-3); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 20px; margin-bottom: 1.2rem;
+    color: crimson;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(233, 3, 26, 0.953);
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; margin-bottom: 0.8rem;
+    color: darkturquoise;
+  }
+  .service-card p { font-size: 20px; color: var(--white-dim); line-height: 1.7; margin-bottom: 1.2rem;color: #C9963A; }
+  .service-list { list-style: etalic; }
+  .service-list li {
+    font-size: 25px; color: var(--white-dim);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(248,245,240,0.06);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .service-list li::before { content: '◆'; font-size: 0.45rem; color: var(--gold); flex-shrink: 0; }
+
+  /* ===== PROJECTS ===== */
+  #projects { background: var(--dark-2); }
+  .projects-header { max-width: 1200px; margin: 0 auto 4rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  .projects-timeline {
+    max-width: 1200px; margin: 0 auto;
+    position: relative;
+  }
+  .timeline-line {
+    position: absolute; left: 120px; top: 0; bottom: 0;
+    width: 1px; background: rgba(201,150,58,0.2);
+  }
+  .timeline-year-group { margin-bottom: 3rem; }
+  .year-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px; letter-spacing: 0.15em;
+    color: var(--white); width: 100px; padding-top: 0.3rem;
+    float: left; clear: left;
+  }
+  .year-projects { margin-left: 160px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;color: aliceblue; }
+  .project-card {
+    background: var(--dark-3);
+    border: 1px solid rgba(248,245,240,0.07);
+    padding: 1.5rem; position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .project-card:hover { border-color: rgba(201,150,58,0.35); transform: translateY(-3px); }
+  .project-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 30px; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .project-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; margin-bottom: 0.5rem;
+    line-height: 1.3; color: aqua;
+  }
+  .project-card p { font-size: 25; color: var(--white-dim); line-height: 1.6; }
+  .project-tag {
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,150,58,0.3);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ===== TEAM ===== */
+  #team { background: var(--dark); }
+  .team-grid {
+    max-width: 1200px; margin: 4rem auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .team-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(248,245,240,0.07);
+    padding: 2rem 1.5rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .team-card:hover { border-color: rgba(201,150,58,0.35); }
+  .team-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .team-card:hover::after { transform: scaleX(1); }
+  .team-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 700; color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+  .team-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; margin-bottom: 0.4rem; color: aqua;
+  }
+  .team-exp {
+    font-size: 30px; color: var(--white-dim); margin-bottom: 0.8rem;
+  }
+  .team-desc { font-size: 20px; color: var(--white-dim); line-height: 1.65; }
+  .team-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--dark-2) 60%, rgba(201,150,58,0.05));
+  }
+  .team-card.featured .team-avatar {
+    width: 80px; height: 80px; font-size: 2px;
+  }
+
+  /* ===== INDUSTRIES ===== */
+  #industries { background: var(--dark-2); overflow: hidden; }
+  .industries-ticker-wrap { overflow: hidden; margin-top: 3rem; position: relative; }
+  .industries-ticker-wrap::before, .industries-ticker-wrap::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+  }
+  .industries-ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--dark-2), transparent); }
+  .industries-ticker-wrap::after { right: 0; background: linear-gradient(-90deg, var(--dark-2), transparent); }
+  .industries-ticker {
+    display: flex; gap: 2rem;
+    animation: ticker 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .industry-pill {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid rgba(201,150,58,0.2);
+    font-size: 20px; letter-spacing: 0.06em;
+    white-space: nowrap; color: var(--white-dim);
+    background: var(--dark-3);color: gold;
+  }
+  .industry-pill .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  /* Approach */
+  .approach-steps {
+    max-width: 1200px; margin: 4rem auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px;
+    background: rgba(201,150,58,0.1);
+  }
+  .step {
+    background: var(--dark-2); padding: 2.5rem;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 700;
+    color: rgba(245, 5, 33, 0.943); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; margin-bottom: 0.8rem;
+    color: var(--gold);
+  }
+  .step p { font-size: 20px; color: var(--white-dim); line-height: 1.7; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--dark); }
+  .contact-grid {
+    max-width: 1200px; margin: 4rem auto 0;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400; margin-bottom: 2rem; font-style: italic;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;font-size: 30px;
+  }
+  .contact-item-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(201,150,58,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+  .contact-item-text { font-size: 30px; line-height: 1.6; }
+  .contact-item-text strong { display: block; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-item-text a { color: var(--white-dim); text-decoration: none; }
+  .contact-item-text a:hover { color: var(--gold); }
+  .social-links { display: flex; gap: 1rem; margin-top: 2rem; font-size: 30px; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,150,58,0.3);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--white-dim);
+    font-size: 30px; font-weight: 600;
+    transition: all 0.25s; cursor: none;
+  }
+  .social-link:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); font-size: 30px; }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem;font-size:25px; }
+  .form-field label {
+    font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+  }
+  .form-field input, .form-field textarea, .form-field select {
+    background: var(--dark-3);
+    border: 1px solid rgba(248,245,240,0.1);
+    color: var(--white);
+    padding: 0.9rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    outline: none; cursor: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+    border-color: rgba(201,150,58,0.6);
+  }
+  .form-field textarea { resize: vertical; min-height: 120px; }
+  .form-field select option { background: var(--dark-3); }
+  .form-submit {
+    background: var(--gold); color: var(--dark);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: all 0.25s;
+    align-self: flex-start; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(201,150,58,0.12);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 700;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; color: var(--white-dim); }
+  .footer-tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* Divider */
+  .divider {
+    max-width: 1200px; margin: 0 auto;
+    height: 1px; background: rgba(201,150,58,0.12);
+  }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 260px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .team-card.featured { grid-column: span 2; }
+    .approach-steps { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .stats-bar { gap: 1.5rem; left: 1.5rem; right: 1.5rem; flex-wrap: wrap; }
+    .scroll-indicator { display: none; }
+    .year-projects { margin-left: 130px; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .team-card.featured { grid-column: span 1; }
+    .approach-steps { grid-template-columns: 1fr; }
+    .year-projects { margin-left: 0; margin-top: 0.5rem; }
+    .year-label { float: none; display: block; margin-bottom: 0.8rem; }
+    .timeline-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-logo">UMS GLOBAL -<span></span><span style="corner-block-end-shape: var(--white-dim);">CONSULTING</span> </div>
+</div>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Technology Partner Since 2018</div>
+    <h1>
+      <strong>Consulting</strong> for a<br>
+      <em>Future-Ready</em><br>
+      World
+    </h1>
+    <p class="hero-sub">UMS Global Consulting delivers integrated consulting, technology, and talent solutions that empower organizations to innovate, grow, and succeed in a dynamic business environment.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#projects" class="btn-ghost">View Our Work</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">250<span style="color:var(--orange)">+</span></div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">30<span style="color:var(--orange)">+</span></div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Years in Business</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Service Domains</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-label">Scroll</div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-in">
+      <div class="section-tag" style="font-size: 30px;">Who We Are</div>
+      <h2 style="font-size: 40px;">A Multidisciplinary <em>Consulting</em> Firm</h2>
+      <p class="section-body">We partner with startups, small and medium enterprises, and large organizations to deliver strategic consulting, advanced technology solutions, and expert talent services that drive efficiency, scalability, and long-term success.</p>
+      <p class="section-body" style="margin-top:1rem;">Our expertise spans business consulting, digital transformation, IT solutions, staffing, and legal advisory — enabling organizations to navigate complex challenges and unlock new growth opportunities.</p>
+      <div class="core-values">
+        <span class="value-tag">Integrity</span>
+        <span class="value-tag">Innovation</span>
+        <span class="value-tag">Client Success</span>
+        <span class="value-tag">Excellence</span>
+        <span class="value-tag">Collaboration</span>
+        <span class="value-tag">Growth Mindset</span>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <div class="about-box main">
+        <div class="about-icon-ring">🏛️</div>
+        <p class="about-tagline" style="font-size: 40px;">"We combine industry knowledge, technological expertise, and a strong talent network."</p>
+        
+      </div>
+      <div class="about-box accent"></div>
+      <div class="about-box accent2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-intro">
+    <div class="section-tag" style="font-size: 30px;">What We Do</div>
+    <h2 style="font-size: 40px;">End-to-End <em>Solutions</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🧭</div>
+      <h3>Consulting Services</h3>
+      <p>Strategic consulting to improve performance, streamline operations, and achieve sustainable growth across all domains.</p>
+      <ul class="service-list">
+        <li>Business Consulting</li>
+        <li>Digital Consulting</li>
+        <li>IT Consulting</li>
+        <li>Audit & Compliance</li>
+        <li>HR Consulting</li>
+        <li>Custom Solutions</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">⚡</div>
+      <h3>Technology & Digital</h3>
+      <p>Leverage modern technology for innovation, competitive advantage, and digital leadership in your industry.</p>
+      <ul class="service-list">
+        <li>Digital Transformation</li>
+        <li>AI & Machine Learning</li>
+        <li>Cloud Solutions</li>
+        <li>Software Development</li>
+        <li>SEO / SMO / SMM</li>
+        <li>Lead Generation</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">👥</div>
+      <h3>Staffing & Talent</h3>
+      <p>Connect your business with the right talent — IT, non-IT, contract, or permanent — to support your growth trajectory.</p>
+      <ul class="service-list">
+        <li>IT Staffing</li>
+        <li>Non-IT Staffing</li>
+        <li>Recruitment Services</li>
+        <li>Talent Acquisition</li>
+        <li>Contract Hiring</li>
+        <li>Permanent Hiring</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🏗️</div>
+      <h3>Infrastructure & Managed</h3>
+      <p>Reliable infrastructure and IT support services ensuring smooth, uninterrupted business operations at every scale.</p>
+      <ul class="service-list">
+        <li>Managed IT Services</li>
+        <li>IT Support & Maintenance</li>
+        <li>System Monitoring</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🚀</div>
+      <h3>Startup & Legal Support</h3>
+      <p>Essential advisory and legal services to help startups and businesses establish, comply, and scale with confidence.</p>
+      <ul class="service-list">
+        <li>Startup Consulting</li>
+        <li>Business Setup & Registration</li>
+        <li>Legal Advisory</li>
+        <li>Compliance & Documentation</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📈</div>
+      <h3>Digital Marketing</h3>
+      <p>Drive brand awareness, engagement, and conversion through targeted, data-driven digital marketing campaigns.</p>
+      <ul class="service-list">
+        <li>Graphic Design</li>
+        <li>Content Development</li>
+        <li>Public Relations (PR)</li>
+        <li>Social Media Strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section style="background: var(--dark-3); padding: 5rem 4rem;">
+  <div style="max-width:1200px; margin:0 auto">
+    <div class="section-tag fade-in" style="font-size: 25px;">How We Work</div>
+    <h2 class="fade-in" style="font-size: 40px;">Our <em>Approach</em></h2>
+  </div>
+  <div class="approach-steps">
+    <div class="step fade-in">
+      <div class="step-num">01</div>
+      <h4>Understand</h4>
+      <p>We begin by deeply analyzing your business needs, goals, and the challenges holding you back from peak performance.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">02</div>
+      <h4>Strategize</h4>
+      <p>We develop customized, evidence-based solutions tailored precisely to your industry, scale, and objectives.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">03</div>
+      <h4>Implement</h4>
+      <p>Our expert teams execute with precision, applying industry-proven methodologies to deliver on time and on target.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">04</div>
+      <h4>Optimize</h4>
+      <p>We continuously measure, refine, and improve outcomes to ensure lasting value and sustained competitive advantage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag fade-in">Our Track Record</div>
+      <h2 class="fade-in">Project <em>Portfolio</em></h2>
+    </div>
+  </div>
+  <div class="projects-timeline">
+    <div class="timeline-line"></div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2018</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #01</div>
+          <h4>Yanam Municipality – Moskeet Project</h4>
+          <p>IoT-based mosquito surveillance and monitoring system for smart public health management.</p>
+          <span class="project-tag">IoT / Public Health</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2019</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #02</div>
+          <h4>WINZY – Gaming Application</h4>
+          <p>Consumer gaming mobile app with reward-based engagement and competitive play features.</p>
+          <span class="project-tag">Mobile / B2C</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #03</div>
+          <h4>B2C Medical Emergency System</h4>
+          <p>Mobile emergency response platform to quickly request medical help and alert hospitals.</p>
+          <span class="project-tag">Healthcare / Mobile</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #04</div>
+          <h4>Feedbot – Restaurant Automation</h4>
+          <p>Digital menu management and order automation platform for restaurants.</p>
+          <span class="project-tag">Food Tech</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #05</div>
+          <h4>Rapid Cop – Safety App</h4>
+          <p>Personal safety mobile application for instant emergency alerts and location sharing.</p>
+          <span class="project-tag">Safety / Mobile</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #06</div>
+          <h4>Qmeters – E-commerce Platform</h4>
+          <p>Complete e-commerce platform with integrated payment gateways and inventory management.</p>
+          <span class="project-tag">E-commerce</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #07</div>
+          <h4>Khadi India – Mobile App</h4>
+          <p>Mobile application for digital visibility of Khadi products and online purchasing.</p>
+          <span class="project-tag">Retail / Mobile</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #08</div>
+          <h4>StreamMyTV – OTT Platform</h4>
+          <p>Over-the-top digital streaming platform for video content and entertainment services.</p>
+          <span class="project-tag">Media / Streaming</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2021–22</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #12</div>
+          <h4>Fleet Management System</h4>
+          <p>Vehicle tracking platform for monitoring locations, fuel usage, and logistics efficiency.</p>
+          <span class="project-tag">Automotive / IoT</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #13</div>
+          <h4>South Central Railway – Moskeet</h4>
+          <p>Smart mosquito monitoring systems for Secunderabad Zone railway public transport areas.</p>
+          <span class="project-tag">IoT / Public Sector</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2022</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #15</div>
+          <h4>Moskeet Smart Surveillance – GHMC</h4>
+          <p>Smart mosquito detection and surveillance for Greater Hyderabad Municipal Corporation.</p>
+          <span class="project-tag">IoT / Smart City</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #17</div>
+          <h4>Telematics – GHMC</h4>
+          <p>Telematics systems to track and monitor municipal operations and field vehicles.</p>
+          <span class="project-tag">Telematics</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #20</div>
+          <h4>MACHA – Multi-Vendor Delivery</h4>
+          <p>Multi-vendor marketplace platform with delivery integration for centralized order management.</p>
+          <span class="project-tag">E-commerce / Logistics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2023</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #22</div>
+          <h4>Misswag App – Patient Engagement</h4>
+          <p>Healthcare engagement platform for pregnant women and newborn care guidance.</p>
+          <span class="project-tag">Healthcare / Mobile</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #23</div>
+          <h4>NARML Dairy – ERP System</h4>
+          <p>Corporate website and ERP system managing dairy operations, supply chains, and inventory.</p>
+          <span class="project-tag">ERP / Public Sector</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-year-group fade-in">
+      <div class="year-label">2025</div>
+      <div class="year-projects">
+        <div class="project-card">
+          <div class="project-num">Project #24</div>
+          <h4>Legal Edge / Legal Saathi</h4>
+          <p>Digital platform connecting lawyers and clients for legal consultations and case management.</p>
+          <span class="project-tag">LegalTech</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #25</div>
+          <h4>Aiz Care (for Sathi Care) – Healthcare Platform</h4>
+          <p>Tagline: Care That Feels Like Family</p>
+          <p>Flexible & Personal Care</p>
+          <p>Elder|Child|Maternity|Adult |Pet|</p>
+          <p>Patient | Home Care Services </p>
+          <p>Healthcare service platform for patient care coordination and medical resource access.</p>
+          <span class="project-tag">HealthTech</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #26</div>
+          <h4>LegalAiz (for Legal Saathi)</h4>
+          <p>Tagline:Smart Legal Services</p>
+          <h4>Global AiZ – Import & Export</h4>
+          <p>Digital platform facilitating international trade and connecting businesses globally.</p>
+          <span class="project-tag">Trade / Platform</span>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project #27</div>
+          <h4>UMS Social Welfare Trust</h4>
+          <p>NGO platform for social welfare programs, community support, and development initiatives.</p>
+          <span class="project-tag">NGO / Social</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDUSTRIES ===== -->
+<section id="industries" style="padding: 5rem 0;">
+  <div style="padding: 0 4rem;">
+    <div class="section-tag fade-in">Sectors We Serve</div>
+    <h2 class="fade-in">Industries We <em>Power</em></h2>
+  </div>
+  <div class="industries-ticker-wrap">
+    <div class="industries-ticker">
+      <div class="industry-pill"><span class="dot"></span>Information Technology</div>
+      <div class="industry-pill"><span class="dot"></span>Startups & Entrepreneurship</div>
+      <div class="industry-pill"><span class="dot"></span>Healthcare</div>
+      <div class="industry-pill"><span class="dot"></span>Finance & Banking</div>
+      <div class="industry-pill"><span class="dot"></span>E-commerce</div>
+      <div class="industry-pill"><span class="dot"></span>Manufacturing</div>
+      <div class="industry-pill"><span class="dot"></span>Retail & Services</div>
+      <div class="industry-pill"><span class="dot"></span>Public Sector</div>
+      <div class="industry-pill"><span class="dot"></span>Legal & Compliance</div>
+      <div class="industry-pill"><span class="dot"></span>Food & Beverage</div>
+      <!-- duplicate for seamless loop -->
+      <div class="industry-pill"><span class="dot"></span>Information Technology</div>
+      <div class="industry-pill"><span class="dot"></span>Startups & Entrepreneurship</div>
+      <div class="industry-pill"><span class="dot"></span>Healthcare</div>
+      <div class="industry-pill"><span class="dot"></span>Finance & Banking</div>
+      <div class="industry-pill"><span class="dot"></span>E-commerce</div>
+      <div class="industry-pill"><span class="dot"></span>Manufacturing</div>
+      <div class="industry-pill"><span class="dot"></span>Retail & Services</div>
+      <div class="industry-pill"><span class="dot"></span>Public Sector</div>
+      <div class="industry-pill"><span class="dot"></span>Legal & Compliance</div>
+      <div class="industry-pill"><span class="dot"></span>Food & Beverage</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team" style="background: var(--dark);">
+  <div style="max-width:1200px; margin: 0 auto;">
+    <div class="section-tag fade-in" style="font-size: 30px;">The People Behind the Work</div>
+    <h2 class="fade-in" style="font-size: 40px;">Leadership <em>Team</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card featured fade-in">
+      <div class="team-avatar">MU</div>
+      <div class="team-role">CEO & Founder</div>
+      <div class="team-name">Meenu Sarika Uggirala</div>
+      <div class="team-exp">MBA, LL.M | National-Level Sports Player | NCC Senior Under Officer</div>
+      <p class="team-desc">A dynamic entrepreneur bringing a unique combination of business acumen and legal expertise. Former NCC (Army Wing) Senior Under Officer who represented at the Republic Day Camp, New Delhi — discipline and leadership define her entrepreneurial journey at UMS Global Consulting.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">RD</div>
+      <div class="team-role">Head of Sales & BD</div>
+      <div class="team-name">Ronith Dasari</div>
+      <div class="team-exp">12+ Years | IIT (BHU)</div>
+      <p class="team-desc">Enterprise sales expert specializing in managing end-to-end sales cycles and engaging CXO-level stakeholders for high-value business growth.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">SK</div>
+      <div class="team-role">Director – Software & AI</div>
+      <div class="team-name">Sujith Kumar K</div>
+      <div class="team-exp">12+ Years | IIT (BHU)</div>
+      <p class="team-desc">AI & ML technology expert building scalable, high-performance solutions that drive digital transformation for enterprise clients.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">MK</div>
+      <div class="team-role">Director – HR & Ops</div>
+      <div class="team-name">Monika Kesapragada</div>
+      <div class="team-exp">7+ Years Experience</div>
+      <p class="team-desc">HR and operations specialist building efficient organizational structures, payroll systems, and smooth workflows.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">PK</div>
+      <div class="team-role">Technical Lead</div>
+      <div class="team-name">Priyanka K</div>
+      <div class="team-exp">4+ Years Experience</div>
+      <p class="team-desc">Full-stack developer delivering reliable, high-quality software solutions and driving product excellence.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">MB</div>
+      <div class="team-role">Head of Marketing</div>
+      <div class="team-name">Mahesh Bomma</div>
+      <div class="team-exp">12+ Years | M.Tech</div>
+      <p class="team-desc">Digital marketing expert with a strong track record in brand development, lead generation, and strategic marketing.</p>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">PN</div>
+      <div class="team-role">UI/UX Developer</div>
+      <div class="team-name">Prabhakar N</div>
+      <div class="team-exp">5+ Years | M.Sc</div>
+      <p class="team-desc">UI/UX specialist creating intuitive, user-friendly digital experiences that enhance customer satisfaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div style="max-width:1200px; margin: 0 auto;">
+    <div class="section-tag fade-in" style="font-size: 30px;">Let's Work Together</div>
+    <h2 class="fade-in" style="font-size: 30px;">Get in <em>Touch</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <h3 style="font-size: 40px;">Ready to transform your business?</h3>
+      <div class="contact-item">
+        <div class="contact-item-icon" style="font-size: 40px;">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <a href="tel:9493990010">+91 9493990010</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>General Enquiries</strong>
+          <a href="mailto:umsglobalconsulting@gmail.com">umsglobalconsulting@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">👤</div>
+        <div class="contact-item-text">
+          <strong>CEO Direct</strong>
+          <a href="mailto:ceo@umsglobalconsulting.com">ceo@umsglobalconsulting.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div class="contact-item-text">
+          <strong>Website</strong>
+          <a href="https://umsglobalconsulting.com" target="_blank">umsglobalconsulting.com</a>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/ums-global-consulting" target="_blank" class="social-link" title="LinkedIn">in</a>
+        <a href="https://www.instagram.com/ums_global_consulting" target="_blank" class="social-link" title="Instagram">ig</a>
+        <a href="https://www.facebook.com/profile.php?id=61579605328536" target="_blank" class="social-link" title="Facebook">fb</a>
+        <a href="https://wa.me/919493990010" target="_blank" class="whatsapp-float">
+        💬 Chat on WhatsApp</a>
+</a>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label >Full Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-field">
+            <label>Company</label>
+            <input type="text" placeholder="Your organization">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Service of Interest</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Business Consulting</option>
+            <option>Digital Transformation</option>
+            <option>AI & Machine Learning</option>
+            <option>Software Development</option>
+            <option>Staffing & Talent Solutions</option>
+            <option>Digital Marketing</option>
+            <option>Legal & Startup Support</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field" style="font-size: 40px;">
+          <label >Message</label>
+          <textarea placeholder="Tell us about your project or requirement..."></textarea>
+        </div>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo" style="font-size: 25px;">UMS<span></span>Global Consulting</div>
+  <div class="footer-tagline" style="font-size: 30px;">Technology Partner Since 2018 · Hyderabad, India</div>
+  <div class="footer-copy" style="font-size: 25px;">© 2025 UMS Global Consulting. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    }, 60);
+  });
+  document.querySelectorAll('a, button, .service-card, .project-card, .team-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hovered'); cursorRing.classList.add('hovered'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hovered'); cursorRing.classList.remove('hovered'); });
+  });
+
+  // Fade-in on scroll
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  faders.forEach(el => observer.observe(el));
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(13,13,13,0.98)';
+      nav.style.borderBottomColor = 'rgba(201,150,58,0.2)';
+    } else {
+      nav.style.background = 'linear-gradient(180deg, rgba(13,13,13,0.98) 0%, transparent 100%)';
+      nav.style.borderBottomColor = 'rgba(201,150,58,0.12)';
+    }
+  });
+
+  // Counter animation
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseInt(el.textContent);
+    if (isNaN(target)) return;
+    const suffix = el.innerHTML.includes('+') ? '+' : '';
+    let current = 0;
+    const inc = target / 40;
+    const timer = setInterval(() => {
+      current += inc;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.innerHTML = Math.floor(current) + (suffix ? `<span style="color:var(--orange)">${suffix}</span>` : '');
+    }, 40);
+  });
+
+  // Form submit handler
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    alert('Thank you for reaching out! The UMS Global Consulting team will contact you shortly.');
+  });
+</script>
+</body>
+</html>
